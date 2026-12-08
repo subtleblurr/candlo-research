@@ -1,10 +1,36 @@
-# Candlo research notes: how many backtested strategies survive
+# I tested 83 trading strategies. 2 passed.
 
-Methodology notes and a small reproducible example behind the research essays at https://candlohq.com/essays. Documentation only. No strategy code and no data are published here.
+Try enough ideas and some will look good by luck. This repo has a small script that shows how high a t-score needs to be once you count your tries, and my notes from 83 backtests. I wrote up the whole thing at https://candlohq.com/essays/83-strategies
+
+## Check your own backtest
+
+How many versions did you try before one looked good? Run the script with that number:
+
+```bash
+python3 examples/noise_bar.py 30
+```
+
+With no number it prints the table used in the essays:
+
+```
+ tests   P(at least one beyond +/-1.96)  Sidak bar
+     1                            5.0%       1.96
+     5                           22.6%       2.57
+    10                           40.1%       2.80
+    22                           67.6%       3.04
+    40                           87.1%       3.22
+    83                           98.6%       3.42
+```
+
+The middle column is the chance that at least one worthless idea passes the usual 1.96 cutoff. The Sidak bar is the cutoff that keeps that chance at 5% across all your tries. Both assume your tries are independent. Variations of one idea aren't, so treat the bar as a guide.
+
+You need Python 3.8 or newer and nothing else. [CHECKLIST.md](CHECKLIST.md) has the seven checks I run before I trust a result.
+
+I haven't published the strategy code or the market data, so you can't rerun the 83 results from here.
 
 ## What was tested
 
-83 trading strategies in total, on my own backtests:
+I ran 83 trading strategies through my own backtests:
 
 - 62 intraday strategies I designed and scored on MNQ sessions (rounds 3 and 4 of the series, 22 plus 40)
 - 21 earlier intraday and swing tests
@@ -25,25 +51,13 @@ Rules applied to every strategy:
 
 2 of 83 passed. Both are provisional:
 
-- Neither came from the search. Both were rules that existed before it began (the 09:30 opening range break and a published three-down-days swing effect).
+- My search found neither of them. Both rules existed before it started (the 09:30 opening range break and a published three-down-days swing effect).
 - Of the 62 intraday strategies, 58 had at least 40 trades in both halves. Those 58 produced 116 t-scores with mean +0.06 and standard deviation 0.96. Pure noise would give 0.00 and 1.00. None of the 116 went above +3.
-- A later test of the ORB as I trade it (1.0x range stop, 1.5R target, 0.07% to 0.65% range filter) on 16.2 years of NQ 5-minute bars, 2,862 trades, came out at profit factor 0.99 after costs, permutation p 0.398. Different rules and a longer sample than the first result.
-- The held-out half has been checked at least 62 times, so it is no longer a clean test set.
+- A later test of the ORB as I trade it (1.0x range stop, 1.5R target, 0.07% to 0.65% range filter) on 16.2 years of NQ 5-minute bars, 2,862 trades, came out at profit factor 0.99 after costs, permutation p 0.398. That test used different rules and a longer sample than the first result.
+- I've checked the held-out half at least 62 times, so it's no longer a clean test set.
 - The swing result is QQQ, not futures, and it returned +109% over a period where buy and hold returned +552%.
 
 All figures are hypothetical backtests on historical data. Educational only, not investment advice.
-
-## Reproduce the multiple-testing numbers
-
-```bash
-python3 examples/noise_bar.py
-```
-
-Standard library only. For n independent worthless ideas and a two-sided 5% cutoff it prints the chance that at least one lands beyond +/-1.96 by luck (67.6% for 22 tests) and the Sidak-corrected bar that holds the family-wide false-positive rate at 5% (3.04 for 22 tests, 3.22 for 40).
-
-## Checklist
-
-[CHECKLIST.md](CHECKLIST.md) is the seven-check list used before trusting any backtest result.
 
 ## Read the full write-ups
 
