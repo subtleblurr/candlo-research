@@ -55,7 +55,7 @@ Rules applied to every strategy:
 - Of the 62 intraday strategies, 58 had at least 40 trades in both halves. Those 58 produced 116 t-scores with mean +0.06 and standard deviation 0.96. Pure noise would give 0.00 and 1.00. None of the 116 went above +3.
 - A later test of the ORB as I trade it (1.0x range stop, 1.5R target, 0.07% to 0.65% range filter) on 16.2 years of NQ 5-minute bars, 2,862 trades, came out at profit factor 0.99 after costs, permutation p 0.398. That test used different rules and a longer sample than the first result.
 - I've checked the held-out half at least 62 times, so it's no longer a clean test set.
-- The swing result is QQQ, not futures, and it returned +109% over a period where buy and hold returned +552%.
+- The swing result is QQQ, not futures, and it returned +106% after costs over a period where buy and hold returned +552%.
 
 All figures are hypothetical backtests on historical data. Educational only, not investment advice.
 

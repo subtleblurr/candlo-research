@@ -51,7 +51,7 @@ state without mentioning the backtest.
 ## 7. Compare it to buy and hold
 
 A strategy that survives out of sample can still lose to simply holding. The swing
-setup I found returned +109% over a period where buying and holding returned +552%.
+setup I found returned +106% after costs over a period where buying and holding returned +552%.
 It wins on risk, not on dollars. Say which one you are claiming.
 
 → Full data: [I Found A Strategy That Works](https://candlohq.com/essays/three-down-days)
