@@ -2,6 +2,8 @@
 
 Try enough ideas and some will look good by luck. This repo has a small script that shows how high a t-score needs to be once you count your tries, and my notes from 83 backtests. I wrote up the whole thing at https://candlohq.com/essays/83-strategies
 
+**Correction, December 2026.** I called the intraday data MNQ futures. It was QQQ 5-minute bars scaled to Nasdaq futures prices. The opening range result is much weaker on real NQ futures, so I now treat that survivor as unproven. Details are under Result.
+
 ## Check your own backtest
 
 How many versions did you try before one looked good? Run the script with that number:
@@ -32,12 +34,12 @@ I haven't published the strategy code or the market data, so you can't rerun the
 
 I ran 83 trading strategies through my own backtests:
 
-- 62 intraday strategies I designed and scored on MNQ sessions (rounds 3 and 4 of the series, 22 plus 40)
+- 62 intraday strategies I designed and scored on scaled QQQ sessions (rounds 3 and 4 of the series, 22 plus 40)
 - 21 earlier intraday and swing tests
 
 Data:
 
-- Intraday: 1,254 MNQ sessions (1,041 with full context data)
+- Intraday: 1,254 sessions of QQQ 5-minute bars scaled to Nasdaq futures prices (1,041 with full context data)
 - Swing: 10.6 years of QQQ daily bars, 2016-01-04 to 2026-08-21 (2,674 bars)
 
 Rules applied to every strategy:
@@ -53,7 +55,7 @@ Rules applied to every strategy:
 
 - My search found neither of them. Both rules existed before it started (the 09:30 opening range break and a published three-down-days swing effect).
 - Of the 62 intraday strategies, 58 had at least 40 trades in both halves. Those 58 produced 116 t-scores with mean +0.06 and standard deviation 0.96. Pure noise would give 0.00 and 1.00. None of the 116 went above +3.
-- A later test of the ORB as I trade it (1.0x range stop, 1.5R target, 0.07% to 0.65% range filter) on 16.2 years of NQ 5-minute bars, 2,862 trades, came out at profit factor 0.99 after costs, permutation p 0.398. That test used different rules and a longer sample than the first result.
+- A filtered version of the opening range rules on 16.2 years of real NQ 5-minute bars (June 2010 to August 2026, a different stop, out by 16:00, after costs) gave 1,053 trades and t +2.47. For 2010 to 2020 it was -0.15. That is inside the range of my failed strategies. An earlier profit factor figure here came from a test that let trades run into the next morning, so I removed it.
 - I've checked the held-out half at least 62 times, so it's no longer a clean test set.
 - The swing result is QQQ, not futures, and it returned +106% after costs over a period where buy and hold returned +552%.
 
